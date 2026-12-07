@@ -45,29 +45,55 @@ def trapezoid_rule(f: Function, a: float, b: float, n: int) -> float:
 
 
 def simpson_one(f: Function, a: float, b: float, n: int) -> float:
-    """Формула Симпсона 1-го рода (составная формула 1/3); n чётное."""
-    if n < 2 or n % 2:
-        raise ValueError("Для формулы Симпсона 1-го рода n должно быть чётным и не меньше 2")
+    """Первая формула Симпсона из решения: узлы и середины n отрезков."""
+    if n < 1:
+        raise ValueError("Число разбиений должно быть положительным")
     h = (b - a) / n
-    odd = 0.0
-    for i in range(1, n, 2):
-        odd += f(a + i * h)
-    even = 0.0
-    for i in range(2, n, 2):
-        even += f(a + i * h)
-    return h / 3.0 * (f(a) + f(b) + 4.0 * odd + 2.0 * even)
+    total = (f(a) + f(b)) / 2.0
+    for i in range(1, n):
+        total += f(a + i * h)
+    for i in range(n):
+        midpoint = a + i * h + h / 2.0
+        total += 2.0 * f(midpoint)
+    return total * h / 3.0
 
 
 def simpson_two(f: Function, a: float, b: float, n: int) -> float:
-    """Формула Симпсона 2-го рода (составная формула 3/8); n кратно 3."""
-    if n < 3 or n % 3:
-        raise ValueError("Для формулы Симпсона 2-го рода n должно делиться на 3 и быть не меньше 3")
+    """Вторая формула Симпсона из решения; нечётное n увеличивается на 1."""
+    if n < 1:
+        raise ValueError("Число разбиений должно быть положительным")
+    if n % 2:
+        n += 1
     h = (b - a) / n
-    weighted = 0.0
-    for i in range(1, n):
-        weight = 2 if i % 3 == 0 else 3
-        weighted += weight * f(a + i * h)
-    return 3.0 * h / 8.0 * (f(a) + f(b) + weighted)
+    half_count = n // 2
+    total = f(a) + f(b)
+    for i in range(1, half_count + 1):
+        total += 4.0 * f(a + (2 * i - 1) * h)
+    for i in range(1, half_count):
+        total += 2.0 * f(a + 2 * i * h)
+    return total * h / 3.0
+
+
+def numerical_derivative(f: Function, x: float, h: float = 1e-6) -> float:
+    """Центральная разность, как в исходном решении."""
+    return (f(x + h) - f(x - h)) / (2.0 * h)
+
+
+def library_integral(f: Function, a: float, b: float) -> tuple[float, str]:
+    """Интеграл SciPy quad; если SciPy нет — составное правило Симпсона."""
+    try:
+        from scipy.integrate import quad
+
+        value, _error = quad(f, a, b)
+        return value, "SciPy scipy.integrate.quad"
+    except ImportError:
+        n = 10000
+        h = (b - a) / n
+        total = f(a) + f(b)
+        for i in range(1, n):
+            weight = 4.0 if i % 2 else 2.0
+            total += weight * f(a + i * h)
+        return total * h / 3.0, "составная формула Симпсона (10000 шагов; SciPy не установлен)"
 
 
 def reference_integral(f: Function, a: float, b: float) -> tuple[float, str]:
