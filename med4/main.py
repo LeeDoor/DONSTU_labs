@@ -2,6 +2,7 @@
 
 import math
 import tkinter as tk
+import tkinter.font as tkfont
 from tkinter import messagebox, ttk
 
 import numpy as np
@@ -25,6 +26,9 @@ METHODS = [
 class IntegrationApp(tk.Tk):
     def __init__(self):
         super().__init__()
+        tkfont.nametofont("TkDefaultFont").configure(size=13)
+        tkfont.nametofont("TkTextFont").configure(size=13)
+        tkfont.nametofont("TkFixedFont").configure(size=12)
         self.title("Численное интегрирование")
         self.geometry("1000x720")
         self.minsize(800, 570)
@@ -53,7 +57,7 @@ class IntegrationApp(tk.Tk):
             graph_frame = ttk.Frame(content)
             content.add(report_frame, weight=3)
             content.add(graph_frame, weight=2)
-            report = tk.Text(report_frame, wrap="word", font=("TkFixedFont", 10), height=18)
+            report = tk.Text(report_frame, wrap="word", font=("TkFixedFont", 12), height=18)
             scroll = ttk.Scrollbar(report_frame, orient="vertical", command=report.yview)
             report.configure(yscrollcommand=scroll.set, state="disabled")
             report.pack(side="left", fill="both", expand=True)
@@ -70,7 +74,7 @@ class IntegrationApp(tk.Tk):
 
         compare_tab = ttk.Frame(self.tabs, padding=10)
         self.tabs.add(compare_tab, text="Сравнение и анализ")
-        self.comparison = tk.Text(compare_tab, wrap="word", font=("TkFixedFont", 10), state="disabled")
+        self.comparison = tk.Text(compare_tab, wrap="word", font=("TkFixedFont", 12), state="disabled")
         self.comparison.pack(fill="both", expand=True)
 
         graph_tab = ttk.Frame(self.tabs, padding=8)
@@ -361,7 +365,9 @@ class IntegrationApp(tk.Tk):
             alpha=0.8,
             edgecolor="none",
         )
-        axes.set_title("Тело вращения вокруг оси Ox")
+        axes.set_title("Тело вращения вокруг оси Ox", fontsize=15)
+        axes.tick_params(axis="both", which="major", labelsize=12)
+        axes.tick_params(axis="z", which="major", labelsize=12)
 
         zoom = self.zoom_var.get()
         if zoom > 1.0:
