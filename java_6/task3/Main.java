@@ -29,9 +29,9 @@ class Axis {
     public void draw(Graphics g, int left, int top, int width, int height) {
         g.setColor(Color.BLACK);
         g.drawLine(left, top + height / 2, left + width, top + height / 2);
-        g.drawLine(left, top, left, top + height);
+        g.drawLine(left + width / 2, top, left + width / 2, top + height);
         g.drawString("X", left + width - 10, top + height / 2 - 5);
-        g.drawString("Y", left + 5, top + 10);
+        g.drawString("Y", left + width / 2 + 5, top + 10);
     }
 }
 

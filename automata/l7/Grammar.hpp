@@ -31,6 +31,7 @@ private:
     std::string type3Name() const;
     bool isType2() const;
     bool isContextFree(const Rule& rule) const;
-    bool isType1() const;
+    std::string isType1() const;
     bool isContextDependent(const Rule& rule) const;
+    bool isShorting(const Rule& rule) const;
 };

@@ -22,7 +22,7 @@ public class Main extends JPanel {
         int bottom = h - 30;
 
         g.setColor(Color.BLACK);
-        g.drawLine(left, top, left, bottom);
+        g.drawLine((left + right) / 2, top, (left + right) / 2, bottom);
         g.drawLine(left, (top + bottom) / 2, right, (top + bottom) / 2);
 
         g.drawString("-pi", left, bottom + 18);

@@ -14,7 +14,9 @@ public final class GPairBag<T, U> {
     }
 
     public Pair<T, U> get() {
-        return cast(pairs.get());
+        Pair<?, ?> pair = pairs.get();
+        Pair<T, U> p2 = new Pair<T,U>(pair.first, pair.second);
+        return p2;
     }
 
     public int size() {
@@ -23,10 +25,5 @@ public final class GPairBag<T, U> {
 
     public boolean isEmpty() {
         return pairs.isEmpty();
-    }
-
-    @SuppressWarnings("unchecked")
-    private Pair<T, U> cast(Pair<?, ?> pair) {
-        return (Pair<T, U>) pair;
     }
 }

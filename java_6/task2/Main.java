@@ -54,11 +54,11 @@ public class Main extends JPanel {
 
     public Main() {
         curve = new Curve();
-        curve.setData(0, 2 * Math.PI, 501);
+        curve.setData(0, 2 * Math.PI, 300);
         curve.setRect(25, 20, 240, 240);
 
         JFrame frame = new JFrame("Task 2 - Curve");
-        frame.setSize(300, 300);
+        frame.setSize(400, 400);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.add(this);
         frame.setVisible(true);
