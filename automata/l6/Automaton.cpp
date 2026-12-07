@@ -208,7 +208,7 @@ void Automaton::buildBlocks(MinimizationContext& context) const {
     }
 }
 
-// Присваивает классам итоговые номера в порядке обхода от начального класса и решает, исключать ли sink.
+// Присваивает классам итоговые номера в порядке обхода от начального класса 
 void Automaton::numberBlocks(MinimizationContext& context) const {
     const int startBlock = context.blockOf[start];
     const int sinkBlock = context.blockOf[context.sink];

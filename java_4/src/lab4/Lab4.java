@@ -22,26 +22,6 @@ public final class Lab4 {
     }
 
     public static void main(String[] args) {
-        if (args.length > 1) {
-            System.out.println("Usage: ./run.sh [task-number 1..9]");
-            return;
-        }
-        if (args.length == 1) {
-            int task;
-            try {
-                task = Integer.parseInt(args[0]);
-            } catch (NumberFormatException exception) {
-                System.out.println("Task number must be an integer from 1 to 9.");
-                return;
-            }
-            if (task < 1 || task > 9) {
-                System.out.println("Task number must be from 1 to 9.");
-                return;
-            }
-            runTask(task);
-            return;
-        }
-
         for (int task = 1; task <= 9; task++) {
             runTask(task);
             System.out.println();
@@ -69,14 +49,10 @@ public final class Lab4 {
 
     private static void showCar() {
         System.out.println("Task 1. Car properties and registration validation");
-        PassengerCar car = new PassengerCar(
-                "Lada", "white", petrolEngine(), 4, "А 123 ВС 61 RUS");
-        car.setColor("blue");
-        System.out.println(car.describe());
-        System.out.println("Invalid plate rejected: "
-                + !car.trySetRegistrationNumber("INVALID"));
+        Bus bus = new Bus("Avtobus", "zelti", petrolEngine(), 8,
+               70, "А 123 ВС 61 RUS");
+        System.out.println(bus.describe());
     }
-
     private static void showComplexNumbers() {
         System.out.println("Task 2. Complex number operations");
         Complex first = new Complex(3, 2);

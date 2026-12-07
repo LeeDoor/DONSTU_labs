@@ -4,5 +4,6 @@ public enum VehicleType {
     PASSENGER,
     TRUCK,
     BUS,
-    SPECIAL
+    SPECIAL,
+    EMPTY
 }

@@ -45,6 +45,10 @@ class Ball {
         g.setColor(color);
         g.fillOval(x - radius, y - radius, radius * 2, radius * 2);
     }
+
+    public static void main(String[] args) {
+        new Main();
+    }
 }
 
 public class Main extends JPanel {
@@ -88,9 +92,5 @@ public class Main extends JPanel {
         for (int i = 0; i < balls.size(); i++) {
             balls.get(i).draw(g);
         }
-    }
-
-    public static void main(String[] args) {
-        new Main();
     }
 }

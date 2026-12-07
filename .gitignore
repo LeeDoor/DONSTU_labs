@@ -7,3 +7,4 @@ build/
 venv/
 __pycache__/
 /kursovaya/cinema.sqlite3
+*.png

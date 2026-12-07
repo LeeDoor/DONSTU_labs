@@ -1,0 +1,1 @@
+digraph DFA{rankdir=LR;node[shape=circle];start[shape=point];start->P0;P2[shape=doublecircle];P3[shape=doublecircle];P0->P1[label="+"];P0->P1[label="-"];P1->P2[label="0"];P1->P2[label="1"];P2->P1[label="+"];P2->P1[label="-"];P2->P3[label="1"];}

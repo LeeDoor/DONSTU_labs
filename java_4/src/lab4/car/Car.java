@@ -4,7 +4,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.regex.Pattern;
 
-public abstract class Car {
+public class Car {
     private final String make;
     private final int wheelCount;
     private final Pattern registrationPattern;
@@ -80,7 +80,7 @@ public abstract class Car {
         }
     }
 
-    public abstract VehicleType getType();
+    public VehicleType getType() { return VehicleType.EMPTY; }
 
     public final String describe() {
         return String.format("%s %s, %s, %d wheels, %s, registration: %s",

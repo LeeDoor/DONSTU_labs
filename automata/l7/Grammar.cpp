@@ -19,8 +19,8 @@ std::string Grammar::getType() const {
     if (isType2()) {
         return "Type 2 (context-free)";
     }
-    if (isType1()) {
-        return "Type 1 (context-dependent)";
+    if (auto str = isType1(); !str.empty()) {
+        return str;
     }
     return "Type 0 (unrestricted)";
 }
@@ -119,12 +119,38 @@ bool Grammar::isContextFree(const Rule& rule) const {
     return rule.lhs.size() == 1 && nonterminals_.count(rule.lhs[0]) != 0;
 }
 
-bool Grammar::isType1() const {
-    return std::all_of(
+std::string Grammar::isType1() const {
+
+    if(std::all_of(
+        rules_.begin(),
+        rules_.end(),
+        [this](const Rule& rule) { return isShorting(rule); }
+    )) {
+        return "Type 1 (shorting)";
+    }
+    if(std::all_of(
         rules_.begin(),
         rules_.end(),
         [this](const Rule& rule) { return isContextDependent(rule); }
-    );
+    )) {
+        return "Type 1 (context dependent)";
+    }
+    return "";
+}
+
+bool Grammar::isShorting(const Rule& rule) const {
+    if (rule.rhs.empty() && (rule.lhs.size() != 1 || rule.lhs[0] != start_)) {
+        return false;
+    }
+    if(rule.lhs.size() > rule.rhs.size()) {
+        return false;
+    }
+    for(size_t i = 0; i < rule.lhs.size(); ++i ) {
+        if(nonterminals_.count(rule.lhs[i]) != 0) {
+            return true;
+        }
+    }
+    return false;
 }
 
 bool Grammar::isContextDependent(const Rule& rule) const {
@@ -152,7 +178,6 @@ bool Grammar::isContextDependent(const Rule& rule) const {
                 continue;
             }
         }
-
         return true;
     }
 
