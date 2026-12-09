@@ -5,6 +5,15 @@ import java.util.Random;
 import javax.swing.*;
 
 class Ball {
+    private static final Color[] PASTEL_COLORS = {
+        new Color(0xFFCBE1), 
+        new Color(0xD6E5BD),
+        new Color(0xF9E1A8),
+        new Color(0xBCD8EC),
+        new Color(0xDCCCEC),
+        new Color(0xFFDAB4),
+    };
+
     int x;
     int y;
     int radius;
@@ -14,11 +23,11 @@ class Ball {
 
     public Ball(int x, int y) {
         Random random = new Random();
-        radius = 15;
-        double speed = 2 + random.nextDouble() * 4;
+        radius = random.nextInt(50) + 5;
+        double speed = 2 + random.nextDouble() * 8;
         dx = speed * Math.cos(Math.PI / 4);
         dy = -speed * Math.sin(Math.PI / 4);
-        color = new Color(random.nextInt(256), random.nextInt(256), random.nextInt(256));
+        color = PASTEL_COLORS[random.nextInt(PASTEL_COLORS.length)];
         this.x = x;
         this.y = y;
     }
@@ -57,6 +66,8 @@ public class Main extends JPanel {
 
     public Main() {
         balls = new ArrayList<Ball>();
+        setBackground(new Color(248, 244, 230));
+        setOpaque(true);
 
         JFrame frame = new JFrame("Task 7 - Balls");
         frame.setSize(500, 400);
